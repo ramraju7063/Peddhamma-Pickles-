@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard – Peddhamma Pickles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --saffron: #E8670A;
+    --deep-red: #8B1A1A;
+    --turmeric: #D4A017;
+    --cream: #FDF6EC;
+    --bark: #3D1C02;
+    --leaf: #3A5A28;
+    --light-bark: #7A4419;
+    --bg: #F7F2EE;
+    --card: #fff;
+    --border: #E8D8C8;
+    --sidebar: #2A1005;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--bark); min-height: 100vh; }
+
+  /* ── LOGIN SCREEN ── */
+  .login-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #2A1005 0%, var(--deep-red) 100%);
+  }
+  .login-box {
+    background: #fff; border-radius: 24px; padding: 40px 36px; width: 100%; max-width: 380px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35); text-align: center;
+  }
+  .login-box .icon { font-size: 3rem; margin-bottom: 10px; }
+  .login-box h1 { font-family: 'Playfair Display', serif; color: var(--deep-red); font-size: 1.6rem; margin-bottom: 4px; }
+  .login-box p { font-size: 0.85rem; color: #999; margin-bottom: 28px; }
+  .login-box input {
+    width: 100%; padding: 12px 14px; border: 1.5px solid #e0cfc0; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;
+    transition: border-color 0.2s; margin-bottom: 12px;
+  }
+  .login-box input:focus { border-color: var(--saffron); }
+  .btn-login {
+    width: 100%; padding: 13px; background: linear-gradient(135deg, var(--saffron), #C85E08);
+    color: #fff; font-weight: 700; font-size: 1rem; border: none; border-radius: 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-login:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,103,10,0.4); }
+  .login-error { color: #E53935; font-size: 0.83rem; margin-top: 8px; display: none; }
+
+  /* ── MAIN LAYOUT ── */
+  .app { display: none; min-height: 100vh; flex-direction: column; }
+  .app.visible { display: flex; }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--sidebar); color: #fff; padding: 0 24px;
+    height: 60px; display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-brand { display: flex; align-items: center; gap: 10px; }
+  .topbar-brand span { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--turmeric); }
+  .topbar-badge { background: rgba(212,160,23,0.18); color: var(--turmeric); font-size: 0.72rem; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .topbar-right a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .topbar-right a:hover { color: #fff; }
+  .btn-logout { background: rgba(255,255,255,0.1); border: none; color: rgba(255,255,255,0.7); padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; transition: background 0.2s; }
+  .btn-logout:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+  /* CONTENT */
+  .content { padding: 28px 20px; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #999; margin-bottom: 6px; }
+  .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--bark); line-height: 1; }
+  .stat-sub { font-size: 0.78rem; color: #aaa; margin-top: 4px; }
+  .stat-card.highlight { background: linear-gradient(135deg, var(--deep-red), #6B1515); border-color: transparent; }
+  .stat-card.highlight .stat-label { color: rgba(255,255,255,0.6); }
+  .stat-card.highlight .stat-value { color: var(--turmeric); }
+  .stat-card.highlight .stat-sub { color: rgba(255,255,255,0.4); }
+
+  /* TOOLBAR */
+  .toolbar {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .toolbar-title { font-weight: 600; font-size: 1rem; color: var(--bark); flex: 1; min-width: 120px; }
+  .filter-select {
+    padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; background: var(--bg); color: var(--bark); outline: none;
+  }
+  .search-input {
+    padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; background: #fff; outline: none; min-width: 160px;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--saffron); }
+  .btn-export {
+    padding: 8px 18px; background: var(--leaf); color: #fff; border: none; border-radius: 8px;
+    font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .btn-export:hover { background: #2A4A1A; }
+  .btn-add {
+    padding: 8px 18px; background: var(--saffron); color: #fff; border: none; border-radius: 8px;
+    font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-add:hover { background: #C85E08; }
+
+  /* TABLE */
+  .table-wrap {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,0.06); overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 800px; }
+  thead { background: linear-gradient(135deg, var(--sidebar), #3D1C02); }
+  thead th { padding: 13px 14px; text-align: left; color: rgba(255,255,255,0.85); font-weight: 600; white-space: nowrap; font-size: 0.8rem; letter-spacing: 0.4px; }
+  tbody tr { border-bottom: 1px solid #F5EBE0; transition: background 0.15s; }
+  tbody tr:last-child { border: none; }
+  tbody tr:hover { background: #FFF3E8; }
+  tbody td { padding: 12px 14px; vertical-align: middle; }
+  .order-id { font-weight: 700; color: var(--deep-red); }
+  .customer-name { font-weight: 600; }
+  .mobile-num { font-family: monospace; font-size: 0.9rem; }
+  .wa-link { color: #25D366; text-decoration: none; font-size: 1.1rem; }
+  .wa-link:hover { color: #1DA851; }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  }
+  .badge-new { background: #FFF3E0; color: #E65100; border: 1px solid #FFB74D; }
+  .badge-confirmed { background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9; }
+  .badge-ready { background: #F3E5F5; color: #6A1B9A; border: 1px solid #CE93D8; }
+  .badge-delivered { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .badge-cancelled { background: #FFEBEE; color: #B71C1C; border: 1px solid #EF9A9A; }
+
+  /* STATUS SELECT */
+  .status-select {
+    padding: 5px 8px; border: 1.5px solid #e0d0c0; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem; background: #fff; cursor: pointer; outline: none;
+  }
+  .status-select:focus { border-color: var(--saffron); }
+
+  /* ACTION BUTTONS */
+  .btn-wa {
+    background: #25D366; color: #fff; border: none; padding: 5px 10px; border-radius: 7px;
+    font-size: 0.78rem; cursor: pointer; font-weight: 600; transition: background 0.2s;
+  }
+  .btn-wa:hover { background: #1DA851; }
+  .btn-delete {
+    background: #FFEBEE; color: #B71C1C; border: none; padding: 5px 9px; border-radius: 7px;
+    font-size: 0.78rem; cursor: pointer; font-weight: 600; transition: background 0.2s;
+  }
+  .btn-delete:hover { background: #FFCDD2; }
+
+  /* EMPTY STATE */
+  .empty-state { text-align: center; padding: 60px 20px; color: #C0A898; }
+  .empty-state .icon { font-size: 3.5rem; margin-bottom: 12px; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 20px; padding: 32px 28px; width: 100%; max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal h2 { font-family: 'Playfair Display', serif; color: var(--deep-red); margin-bottom: 20px; font-size: 1.4rem; }
+  .modal .form-row { margin-bottom: 14px; }
+  .modal label { display: block; font-size: 0.79rem; font-weight: 600; color: var(--light-bark); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .modal input, .modal select, .modal textarea {
+    width: 100%; padding: 10px 13px; border: 1.5px solid #e0cfc0; border-radius: 9px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; background: #FDFAF6; outline: none; transition: border-color 0.2s;
+  }
+  .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--saffron); }
+  .modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-save { flex: 1; padding: 12px; background: var(--saffron); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+  .btn-cancel { padding: 12px 20px; background: #f5f5f5; color: #666; border: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+  .modal .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--leaf); color: #fff; padding: 13px 20px; border-radius: 12px;
+    font-size: 0.88rem; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform: translateY(100px); opacity: 0; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 300;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media(max-width:600px) {
+    .content { padding: 16px 12px; }
+    .topbar { padding: 0 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <div class="icon">🔐</div>
+    <h1>Admin Login</h1>
+    <p>Peddhamma Pickles · Order Management</p>
+    <input type="password" id="pwd-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()" />
+    <button class="btn-login" onclick="doLogin()">Login →</button>
+    <p class="login-error" id="login-error">Incorrect password. Try again.</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span>🫙 Peddhamma Pickles</span>
+      <span class="topbar-badge">Admin</span>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" target="_blank">← Customer Site</a>
+      <button class="btn-logout" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <!-- STATS -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <span class="toolbar-title">📋 All Orders</span>
+      <input class="search-input" type="text" placeholder="🔍 Search name or mobile…" oninput="renderTable()" id="search-input" />
+      <select class="filter-select" id="filter-status" onchange="renderTable()">
+        <option value="">All Status</option>
+        <option value="New">New</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Ready">Ready</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <button class="btn-add" onclick="openAddModal()">+ Add Order</button>
+      <button class="btn-export" onclick="exportExcel()">📥 Excel</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date & Time</th>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Amount</th>
+            <th>Delivery</th>
+            <th>Address</th>
+            <th>Notes</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ORDER MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <h2>➕ Add New Order</h2>
+    <div class="form-row">
+      <label>Customer Name *</label>
+      <input type="text" id="m-name" placeholder="e.g. Sita Devi" />
+    </div>
+    <div class="form-row">
+      <label>Mobile Number *</label>
+      <input type="tel" id="m-mobile" placeholder="10-digit number" maxlength="10" />
+    </div>
+    <div class="form-row">
+      <label>Item *</label>
+      <select id="m-item">
+        <option value="">-- Select --</option>
+        <option value="Chicken Pickle|1000">Chicken Pickle – ₹1,000/kg</option>
+        <option value="Kara Snacks|400">Kara Snacks – ₹400/kg</option>
+        <option value="Sarva Appa|350">Sarva Appa – ₹350/kg</option>
+        <option value="Arisalu|380">Arisalu – ₹380/kg</option>
+      </select>
+    </div>
+    <div class="two-col">
+      <div class="form-row">
+        <label>Quantity (kg) *</label>
+        <input type="number" id="m-qty" placeholder="e.g. 1" min="0.25" step="0.25" />
+      </div>
+      <div class="form-row">
+        <label>Delivery Date</label>
+        <input type="date" id="m-delivery" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Address</label>
+      <textarea id="m-address" rows="2" placeholder="Delivery address"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Notes</label>
+      <input type="text" id="m-notes" placeholder="Special instructions" />
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveManualOrder()">Save Order</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'peddhammaOrders_v2';
+  const ADMIN_PASSWORD = 'peddhamma2024'; // Change this password!
+  const WA_NUMBER = '91XXXXXXXXXX'; // Replace with actual WhatsApp number e.g. 919876543210
+
+  function getOrders() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+  }
+  function saveOrders(orders) { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+
+  // ── AUTH ──
+  function doLogin() {
+    const pwd = document.getElementById('pwd-input').value;
+    if (pwd === ADMIN_PASSWORD) {
+      sessionStorage.setItem('pp_admin', '1');
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').classList.add('visible');
+      renderStats(); renderTable();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  }
+  function doLogout() {
+    sessionStorage.removeItem('pp_admin');
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app').classList.remove('visible');
+    document.getElementById('pwd-input').value = '';
+  }
+
+  // Auto-login if session active
+  if (sessionStorage.getItem('pp_admin') === '1') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').classList.add('visible');
+  }
+
+  // ── STATS ──
+  function renderStats() {
+    const orders = getOrders();
+    const total = orders.length;
+    const revenue = orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+o.total,0);
+    const newCount = orders.filter(o=>o.status==='New').length;
+    const delivered = orders.filter(o=>o.status==='Delivered').length;
+
+    document.getElementById('stats-row').innerHTML = `
+      <div class="stat-card highlight">
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-value">₹${revenue.toLocaleString('en-IN')}</div>
+        <div class="stat-sub">All confirmed orders</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value">${total}</div>
+        <div class="stat-sub">Since launch</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">New Orders</div>
+        <div class="stat-value" style="color:var(--saffron)">${newCount}</div>
+        <div class="stat-sub">Pending action</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Delivered</div>
+        <div class="stat-value" style="color:var(--leaf)">${delivered}</div>
+        <div class="stat-sub">Completed</div>
+      </div>
+    `;
+  }
+
+  // ── TABLE ──
+  function renderTable() {
+    const orders = getOrders();
+    const search = document.getElementById('search-input').value.toLowerCase();
+    const statusFilter = document.getElementById('filter-status').value;
+
+    let filtered = orders.filter(o => {
+      const matchSearch = !search || o.name.toLowerCase().includes(search) || o.mobile.includes(search);
+      const matchStatus = !statusFilter || o.status === statusFilter;
+      return matchSearch && matchStatus;
+    }).sort((a,b) => b.id - a.id);
+
+    const tbody = document.getElementById('orders-body');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state"><div class="icon">📋</div><p>No orders found</p></div></td></tr>`;
+      return;
+    }
+
+    const statuses = ['New','Confirmed','Ready','Delivered','Cancelled'];
+    tbody.innerHTML = filtered.map(o => {
+      const waMsg = encodeURIComponent(
+`🫙 *Peddhamma Pickles – Order Update*
+
+Order #${o.id}
+👤 ${o.name}
+🍱 ${o.item} × ${o.qty} kg
+💰 ₹${o.total.toLocaleString('en-IN')}
+📦 Status: ${o.status}
+
+Thank you for ordering! 🙏`
+      );
+      return `
+      <tr id="row-${o.id}">
+        <td class="order-id">#${o.id}</td>
+        <td style="white-space:nowrap;font-size:0.8rem">${o.datetime}</td>
+        <td class="customer-name">${o.name}</td>
+        <td>
+          <span class="mobile-num">${o.mobile}</span>
+          <a class="wa-link" href="https://wa.me/91${o.mobile}" target="_blank" title="WhatsApp"> 💬</a>
+        </td>
+        <td>${o.item}</td>
+        <td>${o.qty} kg</td>
+        <td style="font-weight:600;color:var(--deep-red)">₹${o.total.toLocaleString('en-IN')}</td>
+        <td>${o.delivery}</td>
+        <td style="max-width:130px;word-break:break-word;font-size:0.82rem">${o.address}</td>
+        <td style="max-width:110px;word-break:break-word;font-size:0.82rem">${o.notes}</td>
+        <td>
+          <select class="status-select" onchange="updateStatus(${o.id}, this.value)">
+            ${statuses.map(s=>`<option value="${s}" ${s===o.status?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-wa" onclick="window.open('https://wa.me/91${o.mobile}?text=${waMsg}','_blank')">📲 WA</button>
+          <button class="btn-delete" onclick="deleteOrder(${o.id})">🗑</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  function updateStatus(id, newStatus) {
+    const orders = getOrders();
+    const idx = orders.findIndex(o => o.id === id);
+    if (idx > -1) {
+      orders[idx].status = newStatus;
+      saveOrders(orders);
+      renderStats();
+      showToast(`✅ Order #${id} marked as ${newStatus}`);
+    }
+  }
+
+  function deleteOrder(id) {
+    if (!confirm(`Delete Order #${id}? This cannot be undone.`)) return;
+    const orders = getOrders().filter(o => o.id !== id);
+    saveOrders(orders);
+    renderStats(); renderTable();
+    showToast('🗑️ Order deleted');
+  }
+
+  // ── ADD MANUAL ORDER ──
+  function openAddModal() { document.getElementById('add-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('add-modal').classList.remove('open'); }
+
+  function saveManualOrder() {
+    const name   = document.getElementById('m-name').value.trim();
+    const mobile = document.getElementById('m-mobile').value.trim();
+    const itemSel= document.getElementById('m-item').value;
+    const qty    = parseFloat(document.getElementById('m-qty').value);
+    const delivery=document.getElementById('m-delivery').value;
+    const address= document.getElementById('m-address').value.trim();
+    const notes  = document.getElementById('m-notes').value.trim();
+
+    if (!name || !/^\d{10}$/.test(mobile) || !itemSel || !qty) {
+      showToast('⚠️ Fill all required fields'); return;
+    }
+    const [itemName, pricePerKg] = itemSel.split('|');
+    const total = Math.round(parseFloat(pricePerKg) * qty);
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+    const orders = getOrders();
+    const orderId = (orders.length > 0 ? Math.max(...orders.map(o=>o.id)) : 0) + 1;
+    orders.push({ id:orderId, datetime:dateStr, name, mobile, item:itemName, qty, pricePerKg:parseFloat(pricePerKg), total, delivery:delivery||'–', address:address||'–', notes:notes||'–', status:'New' });
+    saveOrders(orders);
+    closeModal();
+    renderStats(); renderTable();
+    ['m-name','m-mobile','m-qty','m-delivery','m-address','m-notes'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('m-item').value = '';
+    showToast(`✅ Order #${orderId} added!`);
+  }
+
+  // ── EXCEL EXPORT ──
+  function exportExcel() {
+    const orders = getOrders();
+    if (orders.length === 0) { showToast('No orders to export'); return; }
+
+    const rows = [['#','Date & Time','Customer Name','Mobile','Item','Qty (kg)','Price/kg (₹)','Total (₹)','Delivery Date','Address','Notes','Status']];
+    orders.sort((a,b)=>b.id-a.id).forEach(o => {
+      rows.push([o.id, o.datetime, o.name, o.mobile, o.item, o.qty, o.pricePerKg, o.total, o.delivery, o.address, o.notes, o.status]);
+    });
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{wch:4},{wch:18},{wch:18},{wch:14},{wch:16},{wch:8},{wch:12},{wch:12},{wch:14},{wch:22},{wch:22},{wch:12}];
+
+    // Style header row
+    const headerRange = XLSX.utils.decode_range(ws['!ref']);
+    for (let C = headerRange.s.c; C <= headerRange.e.c; C++) {
+      const cell = ws[XLSX.utils.encode_cell({r:0, c:C})];
+      if (cell) cell.s = { font:{bold:true}, fill:{fgColor:{rgb:'8B1A1A'}}, font:{bold:true,color:{rgb:'FFFFFF'}} };
+    }
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Orders');
+    XLSX.writeFile(wb, 'PeddhammaPickles_Orders_' + new Date().toISOString().slice(0,10) + '.xlsx');
+    showToast('📥 Excel downloaded!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // Live refresh every 30 seconds
+  setInterval(() => {
+    if (sessionStorage.getItem('pp_admin') === '1') { renderStats(); renderTable(); }
+  }, 30000);
+
+  // Init
+  if (sessionStorage.getItem('pp_admin') === '1') { renderStats(); renderTable(); }
+</script>
+</body>
+</html>

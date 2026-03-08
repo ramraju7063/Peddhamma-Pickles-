@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peddhamma Pickles – Authentic Telangana Home Pickles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Tiro+Telugu&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8670A;
+    --deep-red: #8B1A1A;
+    --turmeric: #D4A017;
+    --cream: #FDF6EC;
+    --warm-white: #FFF9F2;
+    --bark: #3D1C02;
+    --leaf: #3A5A28;
+    --light-bark: #7A4419;
+    --border: rgba(139,26,26,0.13);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--bark); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--bark);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .nav-brand { color: var(--turmeric); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.82rem;
+    padding: 6px 12px; border-radius: 20px; transition: all 0.2s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-links a.order-link {
+    background: var(--saffron); color: #fff; font-weight: 600;
+  }
+  .nav-links a.order-link:hover { background: #C85E08; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #5C0A0A 0%, var(--deep-red) 45%, #6B1010 100%);
+    position: relative; overflow: hidden;
+    padding: 70px 24px 90px; text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(232,103,10,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(212,160,23,0.15) 0%, transparent 55%);
+  }
+  .mandala {
+    position: absolute; top: -60px; right: -60px;
+    width: 280px; height: 280px; opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='white' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='30' fill='none' stroke='white' stroke-width='1'/%3E%3Cline x1='100' y1='10' x2='100' y2='190' stroke='white' stroke-width='0.5'/%3E%3Cline x1='10' y1='100' x2='190' y2='100' stroke='white' stroke-width='0.5'/%3E%3Cline x1='27' y1='27' x2='173' y2='173' stroke='white' stroke-width='0.5'/%3E%3Cline x1='173' y1='27' x2='27' y2='173' stroke='white' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: contain; background-repeat: no-repeat;
+  }
+  .mandala-left {
+    position: absolute; bottom: -80px; left: -80px;
+    width: 300px; height: 300px; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='white' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='30' fill='none' stroke='white' stroke-width='1'/%3E%3Cline x1='100' y1='10' x2='100' y2='190' stroke='white' stroke-width='0.5'/%3E%3Cline x1='10' y1='100' x2='190' y2='100' stroke='white' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: contain; background-repeat: no-repeat;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+  .hero-icon { font-size: 64px; display: block; margin-bottom: 12px; filter: drop-shadow(0 4px 18px rgba(0,0,0,0.45)); animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem,6vw,4.2rem); color: var(--turmeric); line-height: 1.1; text-shadow: 0 3px 20px rgba(0,0,0,0.5); }
+  .hero h1 em { font-style: italic; color: #fff; }
+  .hero-telugu { font-family: 'Tiro Telugu', serif; font-size: clamp(0.95rem,2.5vw,1.15rem); color: rgba(255,255,255,0.7); margin-top: 10px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+  .hero-tag {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85); padding: 5px 14px; border-radius: 20px;
+    font-size: 0.8rem; letter-spacing: 0.4px;
+  }
+  .hero-cta { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 13px 28px; background: linear-gradient(135deg, var(--saffron), #C85E08);
+    color: #fff; font-weight: 600; font-size: 1rem; border: none; border-radius: 30px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 0 6px 20px rgba(232,103,10,0.4); transition: all 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,103,10,0.5); }
+  .btn-ghost {
+    padding: 13px 28px; background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.4); color: rgba(255,255,255,0.9);
+    font-size: 1rem; border-radius: 30px; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+  .wave { width: 100%; overflow: hidden; line-height: 0; background: var(--deep-red); }
+  .wave svg { display: block; }
+
+  /* ── SECTIONS ── */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+  /* Story section */
+  .story-section { padding: 64px 20px; background: var(--cream); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; max-width: 780px; margin: 0 auto; }
+  @media(max-width:600px){ .story-grid{grid-template-columns:1fr;} }
+  .story-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--saffron); font-weight: 600; margin-bottom: 10px; }
+  .story-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.4rem); color: var(--deep-red); line-height: 1.25; margin-bottom: 18px; }
+  .story-body { font-size: 0.95rem; line-height: 1.8; color: #5A3010; }
+  .story-body p { margin-bottom: 14px; }
+  .story-visual {
+    background: linear-gradient(160deg, #8B1A1A, #5C0A0A);
+    border-radius: 24px; padding: 32px 28px;
+    box-shadow: 0 12px 40px rgba(139,26,26,0.3);
+    text-align: center;
+  }
+  .story-visual .big-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+  .story-visual h3 { font-family: 'Playfair Display', serif; color: var(--turmeric); font-size: 1.3rem; margin-bottom: 12px; }
+  .process-steps { list-style: none; }
+  .process-steps li { color: rgba(255,255,255,0.8); font-size: 0.88rem; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+  .process-steps li:last-child { border: none; }
+  .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--turmeric); flex-shrink: 0; }
+
+  /* Why us */
+  .why-section { padding: 64px 20px; background: var(--warm-white); }
+  .section-heading { text-align: center; margin-bottom: 40px; }
+  .section-heading .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--saffron); font-weight: 600; margin-bottom: 8px; }
+  .section-heading h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.4rem); color: var(--deep-red); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 780px; margin: 0 auto; }
+  .why-card {
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 24px 20px; text-align: center;
+    box-shadow: 0 2px 12px rgba(139,26,26,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(139,26,26,0.13); }
+  .why-icon { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--deep-red); margin-bottom: 6px; }
+  .why-card p { font-size: 0.83rem; color: var(--light-bark); line-height: 1.6; }
+
+  /* Delivery */
+  .delivery-section {
+    background: linear-gradient(135deg, var(--leaf) 0%, #2A4A1A 100%);
+    padding: 48px 20px; text-align: center;
+  }
+  .delivery-section h2 { font-family: 'Playfair Display', serif; color: #fff; font-size: clamp(1.6rem,3.5vw,2.1rem); margin-bottom: 10px; }
+  .delivery-section .sub { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 28px; }
+  .delivery-areas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; }
+  .area-chip {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; padding: 8px 18px; border-radius: 25px; font-size: 0.88rem; font-weight: 500;
+  }
+  .delivery-note { color: rgba(255,255,255,0.6); font-size: 0.82rem; font-style: italic; }
+
+  /* Products */
+  .products-section { padding: 64px 20px; background: var(--cream); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 780px; margin: 0 auto; }
+  .product-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 20px;
+    overflow: hidden; box-shadow: 0 2px 14px rgba(139,26,26,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(139,26,26,0.15); }
+  .product-banner {
+    background: linear-gradient(135deg, var(--deep-red), #5C0A0A);
+    padding: 28px 20px; text-align: center;
+  }
+  .product-banner .emoji { font-size: 3rem; }
+  .product-body { padding: 20px; }
+  .product-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--bark); margin-bottom: 6px; }
+  .product-body p { font-size: 0.85rem; color: var(--light-bark); line-height: 1.6; margin-bottom: 14px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-size: 1.15rem; font-weight: 700; color: var(--deep-red); }
+  .btn-order-sm {
+    padding: 7px 16px; background: var(--saffron); color: #fff;
+    border: none; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: background 0.2s;
+  }
+  .btn-order-sm:hover { background: #C85E08; }
+
+  /* ORDER FORM */
+  .order-section { padding: 64px 20px; background: var(--warm-white); }
+  .order-box {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 24px;
+    padding: 36px 32px; max-width: 560px; margin: 0 auto;
+    box-shadow: 0 6px 32px rgba(139,26,26,0.1);
+  }
+  @media(max-width:480px){ .order-box{padding:24px 18px;} }
+  .order-box h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--deep-red); margin-bottom: 6px; }
+  .order-box .sub { font-size: 0.88rem; color: var(--light-bark); margin-bottom: 26px; }
+  .form-row { margin-bottom: 16px; }
+  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--light-bark); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.6px; }
+  input, select, textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #e0cfc0; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #FDFAF6; color: var(--bark); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232,103,10,0.1); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:420px){ .two-col{grid-template-columns:1fr;} }
+  .order-summary {
+    background: linear-gradient(135deg, rgba(139,26,26,0.05), rgba(212,160,23,0.06));
+    border: 1px solid rgba(139,26,26,0.1); border-radius: 12px;
+    padding: 16px 18px; margin: 20px 0;
+  }
+  .sum-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
+  .sum-total { font-weight: 700; color: var(--deep-red); font-size: 1.05rem; border-top: 1px dashed rgba(139,26,26,0.2); padding-top: 10px; margin-top: 8px; }
+  .btn-place {
+    width: 100%; padding: 15px; background: linear-gradient(135deg, var(--saffron), #C85E08);
+    color: #fff; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+    border: none; border-radius: 14px; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(232,103,10,0.35); transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  .btn-place:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,103,10,0.45); }
+  .whatsapp-note { text-align: center; margin-top: 12px; font-size: 0.8rem; color: #999; }
+  .whatsapp-note span { color: #25D366; font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: var(--bark); color: rgba(255,255,255,0.55); text-align: center; padding: 32px 20px; font-size: 0.83rem; line-height: 1.9; }
+  footer strong { color: var(--turmeric); }
+  footer a { color: rgba(255,255,255,0.4); font-size: 0.72rem; text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,0.6); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--leaf); color: #fff; padding: 14px 20px; border-radius: 14px;
+    font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    transform: translateY(100px); opacity: 0; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 999; max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* WA floating btn */
+  .wa-float {
+    position: fixed; bottom: 80px; right: 24px;
+    background: #25D366; color: #fff; width: 52px; height: 52px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; box-shadow: 0 4px 16px rgba(37,211,102,0.45);
+    text-decoration: none; z-index: 99; transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">🫙 Peddhamma Pickles</span>
+  <div class="nav-links">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#order" class="order-link">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="mandala"></div>
+  <div class="mandala-left"></div>
+  <div class="hero-inner">
+    <span class="hero-icon">🫙</span>
+    <h1>Peddhamma <em>Pickles</em></h1>
+    <p class="hero-telugu">పెద్దమ్మ పచ్చళ్ళు – ఇంటి రుచి, హైదరాబాదీ స్టైల్</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🌶️ Sun-dried Chilli Powder</span>
+      <span class="hero-tag">🏡 Home Made Spices</span>
+      <span class="hero-tag">🚚 Free Delivery – Uppal · Nagole · Kothapet</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#order" class="btn-primary">Order Now →</a>
+      <a href="#story" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+</div>
+<svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg" style="display:block;background:var(--deep-red)">
+  <path d="M0,40 C360,0 1080,0 1440,40 L1440,0 L0,0 Z" fill="#FDF6EC"/>
+</svg>
+
+<!-- STORY -->
+<div class="story-section" id="story">
+  <div class="story-grid">
+    <div>
+      <p class="story-label">Our Story</p>
+      <h2 class="story-title">Made the old way.<br>Loved the <em>traditional</em> way.</h2>
+      <div class="story-body">
+        <p>Every jar of Peddhamma's pickles carries decades of Telangana kitchen wisdom. We don't take shortcuts — we grow the tradition.</p>
+        <p>We buy whole <strong>red chillies</strong> directly, dry them naturally under the Hyderabad sun, then take them to a nearby stone mill to get freshly ground chilli powder. The aroma alone tells you it's different from any store-bought pickle.</p>
+        <p>All our masalas are mixed at home — turmeric, mustard, fenugreek, asafoetida — measured by hand, the way it has been done for generations.</p>
+      </div>
+    </div>
+    <div>
+      <div class="story-visual">
+        <span class="big-icon">🌶️</span>
+        <h3>How We Make It</h3>
+        <ul class="process-steps">
+          <li><span class="step-dot"></span>Buy whole red chillies directly</li>
+          <li><span class="step-dot"></span>Sun-dry for days on the terrace</li>
+          <li><span class="step-dot"></span>Stone-ground at the local mill</li>
+          <li><span class="step-dot"></span>Home-mixed masala blend</li>
+          <li><span class="step-dot"></span>Slow cooked with pure oil</li>
+          <li><span class="step-dot"></span>Packed fresh for your order</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="why-section">
+  <div class="section-heading">
+    <p class="label">Why Peddhamma's?</p>
+    <h2>What makes us truly different</h2>
+  </div>
+  <div class="why-grid container">
+    <div class="why-card">
+      <span class="why-icon">☀️</span>
+      <h3>Sun-Dried Chillies</h3>
+      <p>No machine drying. We sun-dry our own red chillies the natural way for that earthy punch.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🏡</span>
+      <h3>Zero Preservatives</h3>
+      <p>Made fresh to order. No artificial colors, no preservatives — just pure home food.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🪨</span>
+      <h3>Stone-Ground Spices</h3>
+      <p>Our chilli & masala powders are freshly stone-ground at a local mill, not factory packaged.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">❤️</span>
+      <h3>Made with Love</h3>
+      <p>Every batch is made personally by Peddhamma — a grandmother's recipe, not a factory formula.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERY -->
+<div class="delivery-section">
+  <div class="container">
+    <h2>🚚 Free Home Delivery</h2>
+    <p class="sub">We deliver for free to nearby areas in Hyderabad</p>
+    <div class="delivery-areas">
+      <span class="area-chip">📍 Uppal</span>
+      <span class="area-chip">📍 Nagole</span>
+      <span class="area-chip">📍 Kothapet</span>
+      <span class="area-chip">📍 Nearby areas</span>
+    </div>
+    <p class="delivery-note">Other areas – please call us to check delivery availability</p>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section" id="menu">
+  <div class="section-heading">
+    <p class="label">Our Menu</p>
+    <h2>Peddhamma's Specialities</h2>
+  </div>
+  <div class="products-grid container">
+    <div class="product-card">
+      <div class="product-banner"><span class="emoji">🍗</span></div>
+      <div class="product-body">
+        <h3>Chicken Pickle</h3>
+        <p>Spicy, tangy Telangana-style chicken pickle made with freshly ground masala and sun-dried chilli powder. Pairs perfectly with rice or rotis.</p>
+        <div class="product-footer">
+          <span class="product-price">₹1,000 / kg</span>
+          <a href="#order" class="btn-order-sm">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner"><span class="emoji">🌶️</span></div>
+      <div class="product-body">
+        <h3>Kara Snacks</h3>
+        <p>Classic Telangana kara mixture — crispy, spicy and impossible to stop eating. Made fresh in small batches.</p>
+        <div class="product-footer">
+          <span class="product-price">₹400 / kg</span>
+          <a href="#order" class="btn-order-sm">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner"><span class="emoji">🫓</span></div>
+      <div class="product-body">
+        <h3>Sarva Appa</h3>
+        <p>Traditional sweet rice flour snack — soft, fragrant, and made with the same jaggery and cardamom recipe passed down generations.</p>
+        <div class="product-footer">
+          <span class="product-price">₹350 / kg</span>
+          <a href="#order" class="btn-order-sm">Order →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner"><span class="emoji">🍯</span></div>
+      <div class="product-body">
+        <h3>Arisalu</h3>
+        <p>Deep-fried jaggery and rice flour sweet — crunchy outside, melt-in-mouth inside. A festival favourite in every Telangana home.</p>
+        <div class="product-footer">
+          <span class="product-price">₹380 / kg</span>
+          <a href="#order" class="btn-order-sm">Order →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="order-section" id="order">
+  <div class="order-box">
+    <h2>Place Your Order</h2>
+    <p class="sub">Fill in details below. You'll receive a WhatsApp confirmation.</p>
+
+    <div class="form-row">
+      <label>Your Name *</label>
+      <input type="text" id="cust-name" placeholder="e.g. Ravi Kumar" />
+    </div>
+    <div class="form-row">
+      <label>Mobile Number * (WhatsApp)</label>
+      <input type="tel" id="cust-mobile" placeholder="10-digit number" maxlength="10" />
+    </div>
+    <div class="form-row">
+      <label>Select Item *</label>
+      <select id="item-select" onchange="updateSummary()">
+        <option value="">-- Choose an item --</option>
+        <option value="Chicken Pickle|1000">🍗 Chicken Pickle – ₹1,000/kg</option>
+        <option value="Kara Snacks|400">🌶️ Kara Snacks – ₹400/kg</option>
+        <option value="Sarva Appa|350">🫓 Sarva Appa – ₹350/kg</option>
+        <option value="Arisalu|380">🍯 Arisalu – ₹380/kg</option>
+      </select>
+    </div>
+    <div class="two-col">
+      <div class="form-row">
+        <label>Quantity (kg) *</label>
+        <input type="number" id="qty" placeholder="e.g. 1" min="0.25" step="0.25" oninput="updateSummary()" />
+      </div>
+      <div class="form-row">
+        <label>Delivery Date</label>
+        <input type="date" id="delivery-date" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Delivery Address</label>
+      <textarea id="address" rows="2" placeholder="House / flat / office address"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Special Notes</label>
+      <input type="text" id="notes" placeholder="e.g. Extra spicy, less oil…" />
+    </div>
+
+    <div class="order-summary" id="summary" style="display:none">
+      <div class="sum-row"><span>Item</span><span id="s-item">–</span></div>
+      <div class="sum-row"><span>Quantity</span><span id="s-qty">–</span></div>
+      <div class="sum-row sum-total"><span>Total Amount</span><span id="s-total">–</span></div>
+    </div>
+
+    <button class="btn-place" onclick="placeOrder()">✅ Confirm Order</button>
+    <p class="whatsapp-note">After confirming, click the <span>WhatsApp</span> button that appears to send your order</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Peddhamma Pickles</strong> · Hyderabad, Telangana<br>
+  Handcrafted with love 🫙 &nbsp;|&nbsp; Free delivery: Uppal · Nagole · Kothapet<br>
+  <br>
+  <a href="admin.html">🔒 Admin</a>
+</footer>
+
+<a class="wa-float" href="https://wa.me/91XXXXXXXXXX" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── SHARED STORAGE KEY ──
+  const STORAGE_KEY = 'peddhammaOrders_v2';
+  // ── WHATSAPP NUMBER (replace with actual number) ──
+  const WA_NUMBER = '91XXXXXXXXXX'; // e.g. 919876543210
+
+  function getOrders() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+  }
+  function saveOrders(orders) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+  }
+
+  function updateSummary() {
+    const sel = document.getElementById('item-select').value;
+    const qty = parseFloat(document.getElementById('qty').value);
+    const div = document.getElementById('summary');
+    if (sel && qty > 0) {
+      const [name, price] = sel.split('|');
+      const total = Math.round(parseFloat(price) * qty);
+      document.getElementById('s-item').textContent = name;
+      document.getElementById('s-qty').textContent = qty + ' kg';
+      document.getElementById('s-total').textContent = '₹' + total.toLocaleString('en-IN');
+      div.style.display = 'block';
+    } else { div.style.display = 'none'; }
+  }
+
+  function placeOrder() {
+    const name    = document.getElementById('cust-name').value.trim();
+    const mobile  = document.getElementById('cust-mobile').value.trim();
+    const itemSel = document.getElementById('item-select').value;
+    const qty     = parseFloat(document.getElementById('qty').value);
+    const delivery= document.getElementById('delivery-date').value;
+    const address = document.getElementById('address').value.trim();
+    const notes   = document.getElementById('notes').value.trim();
+
+    if (!name)                     { showToast('⚠️ Please enter your name'); return; }
+    if (!/^\d{10}$/.test(mobile))  { showToast('⚠️ Enter a valid 10-digit mobile number'); return; }
+    if (!itemSel)                  { showToast('⚠️ Please select an item'); return; }
+    if (!qty || qty <= 0)          { showToast('⚠️ Enter a valid quantity'); return; }
+
+    const [itemName, pricePerKg] = itemSel.split('|');
+    const total = Math.round(parseFloat(pricePerKg) * qty);
+    const now   = new Date();
+    const dateStr = now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+    const orders = getOrders();
+    const orderId = (orders.length > 0 ? Math.max(...orders.map(o=>o.id)) : 0) + 1;
+
+    const order = {
+      id: orderId, datetime: dateStr, name, mobile,
+      item: itemName, qty, pricePerKg: parseFloat(pricePerKg), total,
+      delivery: delivery || '–', address: address || '–',
+      notes: notes || '–', status: 'New'
+    };
+
+    orders.push(order);
+    saveOrders(orders);
+
+    // Build WhatsApp message
+    const waMsg = encodeURIComponent(
+`🫙 *New Order – Peddhamma Pickles*
+
+Order #${orderId}
+👤 Name: ${name}
+📱 Mobile: ${mobile}
+🍱 Item: ${itemName}
+⚖️ Qty: ${qty} kg
+💰 Total: ₹${total.toLocaleString('en-IN')}
+📅 Delivery: ${delivery || 'Flexible'}
+📍 Address: ${address || 'To be confirmed'}
+📝 Notes: ${notes || 'None'}
+
+Placed on: ${dateStr}`
+    );
+
+    resetForm();
+    showToast('🎉 Order placed! Opening WhatsApp…');
+
+    setTimeout(() => {
+      window.open(`https://wa.me/${WA_NUMBER}?text=${waMsg}`, '_blank');
+    }, 900);
+  }
+
+  function resetForm() {
+    ['cust-name','cust-mobile','qty','delivery-date','address','notes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('item-select').value = '';
+    document.getElementById('summary').style.display = 'none';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  document.getElementById('delivery-date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
